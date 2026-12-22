@@ -738,3 +738,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #archive #earlier>div:nth-child(-n+2){border-top:none}
 @media(max-width:680px){#archive #earlier>div:nth-child(2){border-top:1px solid var(--line)}}
 #earlier .mono{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+/* Four expertise domains: two by two on wide screens */
+@media(min-width:891px){.domains{grid-template-columns:repeat(2,1fr);column-gap:7%;row-gap:0}.domains article{padding-bottom:2.6rem}.domains svg{margin-bottom:1.5rem}.domains p{max-width:34em}}
