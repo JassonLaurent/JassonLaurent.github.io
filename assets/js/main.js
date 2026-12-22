@@ -57,7 +57,7 @@ function renderProjects(){
     const p=projById[id];
     return `<button class="project-row" data-project="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg><span>${esc(p.title)}</span><span class="org">${esc(p.org)}</span>${plus}</button>`;
   }).join('');
-  $('#earlier').innerHTML=EARLIER.map(([name,description])=>`<div><h3>${esc(name)}</h3><p>${esc(description)}</p></div>`).join('');
+  $('#earlier').innerHTML=EARLIER.map(([name,kind,description])=>`<div><span class="mono">${esc(kind)}</span><h3>${esc(name)}</h3><p>${esc(description)}</p></div>`).join('');
 }
 function filterProjects(v){
   $$('[data-org]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.org===v)));

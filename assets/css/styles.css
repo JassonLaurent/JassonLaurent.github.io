@@ -737,3 +737,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #archive summary::-webkit-details-marker{display:none}
 #archive #earlier>div:nth-child(-n+2){border-top:none}
 @media(max-width:680px){#archive #earlier>div:nth-child(2){border-top:1px solid var(--line)}}
+#earlier .mono{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}

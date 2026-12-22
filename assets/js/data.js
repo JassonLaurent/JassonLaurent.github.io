@@ -71,14 +71,13 @@ const PROJECTS = [
 ];
 const projById = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
 const EARLIER = [
-  ['Plan N Go','A Laravel web app for travelers visiting tourist villages, with budgeting and trip planning.'],
-  ['SembuhCovid','A telemedicine website where Covid-positive patients report symptoms so doctors can assess them quickly.'],
-  ['Caffeine Line','A responsive website for an online café selling coffee, tea and snacks.'],
-  ['CGP Cinema','A movie catalog app for browsing trending films with ratings and synopses.'],
-  ['Mentari Mega','A WordPress company profile website presenting the company’s products.'],
-  ['Clean&Co','A UI/UX prototype for booking cleaning services for homes and offices.'],
-  ['Menoekuu.','A UI/UX prototype for browsing restaurant menus and ordering dine-in or take-away.'],
-  ['reWaste','A UI/UX prototype where users recycle waste and earn voucher rewards.']
+  ['Plan N Go','2024 · Undergraduate thesis','Our thesis project, built as a team of three: a Laravel web app that helps travelers plan trips to tourist villages, with budgeting and itinerary planning.'],
+  ['CGP Cinema','2022 · Android app','A final course project: an Android app for browsing trending films with ratings and synopses.'],
+  ['reWaste','2022 · UI/UX prototype','A team prototype of an app where users recycle waste, earn points and redeem voucher rewards.'],
+  ['Menoekuu.','2022 · UI/UX prototype','A prototype of a restaurant app for browsing menus and ordering dine-in or take-away.'],
+  ['SembuhCovid','2022 · Website','A telemedicine website where Covid-positive patients report symptoms so doctors can assess them quickly.'],
+  ['Caffeine Line','2021 · Website','A responsive website for an online café selling coffee, tea and snacks.'],
+  ['Clean&Co','2021 · UI/UX prototype','A prototype for booking cleaning services for homes and offices.']
 ];
 
 /* ---------- ask: browser-only retrieval (BM25) ---------- */
@@ -127,8 +126,8 @@ const KB = [
    a:'Jasson built a knowledge platform using retrieval-augmented generation (RAG). It retrieves relevant passages from operational documents, generates an answer from those passages and links back to its sources.'},
   {src:'Contact', href:'#contact', kw:'contact linkedin github connect message talk',
    a:'Email Jasson at jassonlaurent29@gmail.com or message him on LinkedIn at linkedin.com/in/jasson-laurentt. His GitHub profile is github.com/JassonLaurent. His phone number is in the downloadable CV.'},
-  {src:'Earlier work', href:'#earlier', kw:'student earlier old laravel figma prototype university projects',
-   a:'Earlier work includes student and design projects such as Plan N Go (a Laravel travel-planning app), SembuhCovid (a telemedicine website), Caffeine Line and several UI/UX prototypes.'},
+  {src:'Earlier work', href:'#earlier', kw:'student earlier old laravel figma prototype university college projects thesis skripsi kuliah',
+   a:'Earlier work covers Jasson’s university projects: Plan N Go (his team’s undergraduate thesis, a Laravel travel-planning app), SembuhCovid (a telemedicine website), Caffeine Line, CGP Cinema and several UI/UX prototypes.'},
   {src:'Ask', href:'#ask', kw:'how assistant bot yourself retrieval work answer',
    a:'Portfolio search runs in your browser. It ranks passages using BM25 and displays the closest match with a source link. Your question stays on this device.'},
   {src:'About', href:'#about', kw:'where location based city jakarta indonesia',
@@ -176,7 +175,7 @@ function search(q){
     if (has('ai','rag','knowledge') && !has('assistant','bot','yourself','stack','skill') && href==='#sys-p-rag')s+=10;
     if (has('assistant','bot','yourself') && href==='#ask')s+=9;
     if (has('previous','analyst','purwakarta','sebelumnya','former') && href==='#role-analyst')s+=12;
-    if (has('earlier','student','prototype','figma','laravel') && href==='#earlier')s+=16;
+    if (has('earlier','student','prototype','figma','laravel','thesis','skripsi') && href==='#earlier')s+=16;
     if (has('resume','cv','vitae') && href==='#experience')s+=15;
     if (has('contact') && href==='#contact')s+=9;
     return {d:x.d, s};
