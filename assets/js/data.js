@@ -5,55 +5,39 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* Experience and projects, based on Jasson’s portfolio and CV. */
-const GROUPS = [
-  {label:'Backend', ids:['cs','aspnet','blazor','node','py']},
-  {label:'Frontend', ids:['next','react','ts']},
-  {label:'Data & DevOps', ids:['mssql','mongo','docker']},
-  {label:'AI & Manufacturing', ids:['rag','oee','i40','mda']},
-  {label:'Design & Quality', ids:['uid','test','gd','mg']}
-];
-const SKILL = {
-  cs:'C#', aspnet:'ASP.NET Core', blazor:'Blazor', node:'Node.js', py:'Python',
-  next:'Next.js', react:'React.js', ts:'TypeScript',
-  mssql:'Microsoft SQL Server', mongo:'MongoDB', docker:'Docker',
-  rag:'RAG', oee:'OEE', i40:'Industry 4.0', mda:'Manufacturing Data Analysis',
-  uid:'UI Design', test:'Software Testing', gd:'Graphic Design', mg:'Motion Graphics'
-};
-const SKILL_FULL = {rag:'Retrieval-Augmented Generation (RAG)', oee:'Overall Equipment Effectiveness (OEE)'};
-
 const ROLES = [
   {id:'mis', when:'Nov 2025 – Present', title:'Full-Stack Developer, Manufacturing Information System', short:'MIS Full-Stack Developer', tag:'Promoted',
    org:'PT Indofood CBP Sukses Makmur Tbk · Packaging Division · Jakarta',
-   desc:'Promoted to the head office to lead the design and development of internal applications that support manufacturing operations.',
-   points:['Built a monitoring system that alerts supervisors to machine stops and process deviations during a shift.','Developed an AI search and training platform that links answers to the original operating documents.','Delivered a QR-based application for tracking spare parts and inspection findings.', 'Built a traceability system for promotional codes printed on product packaging.','Modernized legacy production support applications into a maintainable, modular platform.'],
-   skills:['cs','aspnet','blazor','next','ts','py','mssql','docker','rag','oee','i40'], projects:['p-mon','p-rag','p-kanban','p-asset','p-gravure']},
+   desc:'I lead internal application development for the Packaging Division, from connecting machinery to building the tools supervisors use during a shift.',
+   points:['Connected production lines to a .NET API and a Next.js dashboard that shows machine status, speed history and alerts.','Built a search platform that lets operators verify AI answers against original procedures.','Developed tools for packaging traceability, spare-part inspections and project tracking.'],
+   projects:['p-mon','p-rag','p-asset','p-gravure','p-kanban']},
   {id:'analyst', when:'Dec 2024 – Nov 2025', title:'Manufacturing Data Analyst', short:'Manufacturing Data Analyst',
    org:'Indofood CBP · Team Work Management · Purwakarta plant',
    desc:'Manufacturing data analyst for the Purwakarta packaging plant.',
    points:['Monitored and reported daily production performance: OEE, downtime, waste, efficiency and output.','Prepared reports and analyses that supported plant management in day-to-day decisions.','Worked with production and engineering teams on the drivers behind performance gaps.'],
    out:'Hands-on exposure to plant data that shaped the monitoring systems I build now.',
-   skills:['oee','mda'], projects:[]},
+   projects:[]},
   {id:'taze', when:'Jan 2023 – Present', title:'Freelance Full-Stack Developer', short:'Freelance Full-Stack Developer',
    org:'PT Taze Lab Internasional · Remote',
    desc:'Freelance full-stack work for the company’s digital channels and internal operations.',
    points:['Built an integrated internal web application covering sales, production, warehouse and HR.','Developed the e-commerce website with online payment, shipping integration and an admin dashboard.','Created a product landing page with a store locator for finding the nearest retailer.'],
-   skills:['next','react','node','mongo','docker'], projects:['p-hris','p-shop','p-keteng']},
+   projects:['p-hris','p-shop','p-keteng']},
   {id:'astra', when:'Mar 2023 – Feb 2024', title:'Application Developer Intern', short:'Application Developer Intern',
    org:'PT Asuransi Astra Buana · Jakarta · Hybrid',
    desc:'A year-long certified internship with the IT application team.',
    points:['Designed, developed and maintained internal enterprise web applications used across business units.','Turned user requirements into UI designs and working features, then supported testing until release.','Monitored quality after go-live and resolved user-reported issues with the support team.'],
-   skills:['uid','test'], projects:[]},
+   projects:[]},
   {id:'design', when:'Sep 2019 – Sep 2024', title:'Graphic Design & Social Media', short:'Freelance Graphic Designer',
    org:'ABOUTVAPE.ID & ABOUTDRIPS.ID · Jakarta',
    desc:'I co-founded ABOUTVAPE.ID and later led graphic design for both ABOUTVAPE.ID and ABOUTDRIPS.ID alongside my studies.',
    points:['Created product visuals, promotional campaigns and social media content.','Planned content calendars and wrote copy for the brands’ channels.'],
    out:'The visual consistency that later shaped how I design user interfaces.',
-   skills:['gd','mg'], projects:[]},
+   projects:[]},
   {id:'binus', when:'2020 – Oct 2024', title:'Bachelor of Computer Science (S.Kom.)', short:'Bachelor of Computer Science', tag:'Education',
    org:'BINUS University · Software Engineering · GPA 3.56 / 4.00',
    desc:'School of Computer Science, Software Engineering stream. Graduated in October 2024.',
    points:['Coursework in software engineering, database systems, artificial intelligence, and web and mobile programming.','Enrichment Program: a one-year certified internship at PT Asuransi Astra Buana.'],
-   skills:[], projects:['earlier']}
+   projects:['earlier']}
 ];
 
 
@@ -68,21 +52,21 @@ const ICONS = {
   pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'
 };
 const PROJECTS = [
-  {id:'p-kanban', title:'Project Tracker & Kanban Board', org:'Indofood CBP', dates:'Dec 2026 – Present', icon:'kanban', internal:1,
+  {id:'p-kanban', title:'Project Tracker & Kanban Board', org:'Indofood CBP', icon:'kanban', internal:1,
    desc:'An internal project tracker built to replace spreadsheet-based project lists with a single, always up-to-date view for the IT teams. It features a drag-and-drop kanban board, a personal task view that puts overdue items first, role-based access, and spreadsheet import and export.'},
-  {id:'p-mon', title:'Real-time Machine Monitoring System', org:'Indofood CBP', dates:'Dec 2025 – Present', icon:'monitor', internal:1,
+  {id:'p-mon', title:'Real-time Machine Monitoring System', org:'Indofood CBP', icon:'monitor', internal:1,
    desc:'Production teams can see which machines are running, spot downtime and get alerts when a process moves outside its limits.'},
-  {id:'p-rag', title:'AI Knowledge Management Platform (RAG)', org:'Indofood CBP', dates:'Dec 2025 – Present', icon:'book', internal:1,
+  {id:'p-rag', title:'AI Knowledge Management Platform (RAG)', org:'Indofood CBP', icon:'book', internal:1,
    desc:'Employees ask questions about operating procedures and get answers linked to the original documents. The platform also hosts training and assessments.'},
-  {id:'p-asset', title:'Engineering Asset Care & Spare Part Monitoring', org:'Indofood CBP', dates:'Jul 2026 – Present', icon:'qr', internal:1,
+  {id:'p-asset', title:'Engineering Asset Care & Spare Part Monitoring', org:'Indofood CBP', icon:'qr', internal:1,
    desc:'A mobile-friendly application that helps engineering teams track spare-part lifetime through QR codes and manage inspection findings from report to resolution.'},
-  {id:'p-gravure', title:'Gravure Ink & Cylinder Apps', org:'Indofood CBP', dates:'Nov 2026 – Present', icon:'cyl', internal:1,
+  {id:'p-gravure', title:'Gravure Ink & Cylinder Apps', org:'Indofood CBP', icon:'cyl', internal:1,
    desc:'Modernization of legacy ink and cylinder management applications into a modular platform with structured reporting and a complete audit trail.'},
-  {id:'p-hris', title:'Taze Manufacturing & HRIS', org:'Taze Lab', dates:'Jul 2025 – Present', icon:'tree',
+  {id:'p-hris', title:'Taze Manufacturing & HRIS', org:'Taze Lab', icon:'tree',
    desc:'An integrated internal application that brings sales, production, warehouse and HR processes into a single platform with role-based access.'},
-  {id:'p-shop', title:'Taze E-commerce Website', org:'Taze Lab', dates:'Jun 2023 – Present', icon:'cart',
+  {id:'p-shop', title:'Taze E-commerce Website', org:'Taze Lab', icon:'cart',
    desc:'A complete online store with integrated payment and shipping, promotional vouchers and an admin dashboard for order and stock management.'},
-  {id:'p-keteng', title:'KETENG Landing Page & Store Finder', org:'Taze Lab', dates:'Aug 2025 – Oct 2025', icon:'pin',
+  {id:'p-keteng', title:'KETENG Landing Page & Store Finder', org:'Taze Lab', icon:'pin',
    desc:'A mobile-first product landing page with a location-based store finder and a simple analytics dashboard.'}
 ];
 const projById = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
@@ -100,7 +84,7 @@ const EARLIER = [
 /* ---------- ask: browser-only retrieval (BM25) ---------- */
 const KB = [
   {src:'Experience & CV',href:'#experience',kw:'resume cv download curriculum vitae unduh',
-    a:'Select Download CV in Experience for Jasson’s one-page PDF with his latest roles, technical skills, education and contact details.'},
+    a:'Select Download CV in Experience for Jasson’s professional CV with his latest roles, technical skills, education and contact details.'},
   {src:'Experience', href:'#experience', kw:'career timeline employment professional background experience pengalaman karier history',
    a:'Jasson started in graphic design, completed an application development internship at Asuransi Astra, and joined Indofood CBP as a manufacturing data analyst. In November 2025, he moved to the head office to develop manufacturing software. He also works with Taze Lab as a freelance full-stack developer.'},
   {src:'About', href:'#about', kw:'who jasson about summary introduce profile background overview person jasson laurent introduction',
@@ -120,7 +104,7 @@ const KB = [
   {src:'Systems', href:'#work', kw:'projects list portfolio shipped featured all',
    a:'The portfolio covers five internal systems for Indofood CBP and three projects for Taze Lab. They cover machine monitoring, AI search, asset care, ink and cylinder management, project tracking, HR, online shopping and a store finder.'},
   {src:'System · Project Tracker', href:'#sys-p-kanban', kw:'project tracker kanban board task tasks overdue spreadsheet import export drag drop team latest newest',
-   a:'The Project Tracker & Kanban Board (Dec 2026 – present) replaces spreadsheet-based project lists with one always up-to-date view for the IT teams. It has a drag-and-drop kanban board, a personal task view that puts overdue items first, role-based access, and spreadsheet import and export.'},
+   a:'The Project Tracker & Kanban Board replaces spreadsheet-based project lists with one always up-to-date view for the IT teams. It has a drag-and-drop kanban board, a personal task view that puts overdue items first, role-based access, and spreadsheet import and export.'},
   {src:'System · Machine Monitoring', href:'#sys-p-mon', kw:'monitoring machine realtime live downtime alert status deviation notify',
    a:'The Real-time Machine Monitoring System gives production teams one live view of machine status. It detects downtime and process deviations automatically and notifies the right people instantly.'},
   {src:'System · AI Knowledge Platform', href:'#sys-p-rag', kw:'rag knowledge documents answers training assessment platform',
@@ -128,13 +112,13 @@ const KB = [
   {src:'System · Asset Care', href:'#sys-p-asset', kw:'asset care spare part lifetime qr inspection engineering maintenance',
    a:'The Engineering Asset Care & Spare Part Monitoring app is mobile-friendly. Engineering teams use it to track spare-part lifetime through QR codes and manage inspection findings from report to resolution.'},
   {src:'System · Gravure Ink & Cylinder', href:'#sys-p-gravure', kw:'gravure ink cylinder legacy modernization audit trail reporting',
-   a:'Gravure Ink & Cylinder Apps (Nov 2026 – present) modernizes legacy ink and cylinder management applications into a modular platform with structured reporting and a complete audit trail.'},
+   a:'Gravure Ink & Cylinder Apps modernizes legacy ink and cylinder management applications into a modular platform with structured reporting and a complete audit trail.'},
   {src:'System · Taze HRIS', href:'#sys-p-hris', kw:'hris hr sales production warehouse internal erp role access',
    a:'Taze Manufacturing & HRIS brings sales, production, warehouse and HR processes into one platform with role-based access.'},
   {src:'System · Taze E-commerce', href:'#sys-p-shop', kw:'ecommerce shop store online payment shipping voucher admin',
    a:'The Taze E-commerce Website is a complete online store with integrated payment and shipping, promotional vouchers and an admin dashboard for orders and stock.'},
   {src:'System · KETENG', href:'#sys-p-keteng', kw:'keteng landing page store finder locator map retailer',
-   a:'The KETENG Landing Page & Store Finder (Aug–Oct 2025) is a mobile-first product page with a location-based store finder and a simple analytics dashboard.'},
+   a:'The KETENG Landing Page & Store Finder is a mobile-first product page with a location-based store finder and a simple analytics dashboard.'},
   {src:'Skills', href:'#skills', kw:'skills backend frontend database csharp dotnet aspnet blazor nextjs react typescript nodejs python sqlserver mongodb docker',
    a:'Jasson works primarily with C#, ASP.NET Core, Blazor, Next.js and TypeScript. He also uses React.js, Node.js, Python, SQL Server, MongoDB and Docker. His industrial work includes OEE analysis and retrieval-augmented generation.'},
   {src:'Skills', href:'#skills', kw:'manufacturing oee industry factory smart domain production plant',
@@ -199,6 +183,16 @@ function search(q){
   }).sort((a, z) => z.s - a.s);
 }
 function respond(q){
+  const shortcuts=[
+    [/iiot|industrial iot|machine monitoring|line stop|pemantauan mesin/i,'#sys-p-mon','Machine monitoring','Jasson connected production lines to a monitoring system. A .NET API supplies a Next.js dashboard with machine status, speed history and alerts.'],
+    [/digital transformation|transformasi digital|digitalisasi|smart manufacturing/i,'#work','Selected work','At Indofood CBP, Jasson develops internal manufacturing software. His projects include real-time machine monitoring, AI search and mobile asset inspections.'],
+    [/\b(oee|waste)\b|data analyst|analis data/i,'#role-analyst','Manufacturing analytics','As a manufacturing data analyst at the Purwakarta plant, Jasson reported overall equipment effectiveness, downtime, waste and output. He investigated performance gaps with production and engineering teams.'],
+    [/\brag\b|\bsop\b|retrieval|knowledge platform/i,'#sys-p-rag','AI knowledge platform','Jasson used retrieval-augmented generation to ground answers in operating procedures. Operators can open the supporting passage to check the response.'],
+    [/suku cadang|spare part|inspection|\bqr\b/i,'#sys-p-asset','Engineering asset care','Engineers can scan a QR label to check part life and track an inspection finding through resolution.']
+  ];
+  const result=shortcuts.find(([p])=>p.test(q));
+  if(result){const [,href,src,text]=result;return {text,res:[{d:{href,src}}]}}
+
   const res = search(/^\s*(who is )?jasson( laurent)?[?.! ]*$/i.test(q)?'profile overview':q);
   if (/^\s*(hi|hello|hey|halo|hai)\b/i.test(q) && (!res[0] || res[0].s < 1.2)) return {text:'Hi! Ask me about Jasson’s current role, the systems he has built, his stack or how to reach him.', res:[]};
   if (!res[0] || res[0].s < 1.0) return {text:'I couldn’t find that in this portfolio. Try a project name, his current role or a technology.', res:[]};

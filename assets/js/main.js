@@ -20,6 +20,7 @@ let active='';
 function locate(){
   bar.classList.toggle('docked',scrollY>30);
   const id=sections.filter(s=>s.getBoundingClientRect().top<=innerHeight*.37).at(-1)?.id||'home';
+  bar.style.setProperty('--progress',(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%');
   if(active===id)return;
   active=id;
   links.forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
@@ -30,9 +31,11 @@ function clock(){$('#clock').textContent=stamp.format(new Date())+' WIB'}
 clock();setInterval(clock,1000);
 
 const featured = {
-  'p-mon': {title:'Real-time Machine Monitoring', tag:'Industry 4.0',desc:'Live machine status, downtime detection and process alerts for production teams.'},
-  'p-rag': {title:'AI Knowledge Platform', tag:'Applied AI / RAG',desc:'A search tool that answers operational questions and links back to the source documents.'}
+  'p-mon': {title:'Real-time Machine Monitoring', tag:'Industrial IoT',desc:'Live machine status, downtime detection and process alerts for production teams.'},
+  'p-rag': {title:'AI Knowledge Platform', tag:'Applied AI / RAG',desc:'A search tool that answers operational questions and links back to the source documents.'},
+  'p-asset': {title:'Engineering Asset Care', tag:'Maintenance',desc:'Scan a spare part’s QR label to check service life and track inspection findings through resolution.'}
 };
+const actions = {'p-mon':'Simulate a line stop','p-rag':'Verify a sample answer','p-asset':'Try an inspection'};
 const projectOrder = ['p-mon','p-rag','p-asset','p-gravure','p-kanban','p-hris','p-shop','p-keteng'];
 const detail = {
   'p-kanban': ['The IT team kept project lists in spreadsheets. People needed a shared view of progress and a way to see their own priorities.', 'I built a board where teammates can drag tasks between stages. Each person sees overdue work first in their own view. Roles control access, and spreadsheet import and export keep existing lists usable.'],
@@ -48,9 +51,9 @@ function renderProjects(){
       <span class="cover">${COVERS[id]}</span>
       <span class="meta mono">Indofood CBP <i></i> ${esc(p.tag)}</span>
       <span class="feature-title">${esc(p.title)}${plus}</span>
-      <span class="feature-desc">${esc(p.desc)}</span><span class="preview-action">${icon(id==="p-mon"?"play":"doc")}${id==="p-mon"?"Try a line simulation":"Explore sample answers"}</span>
+      <span class="feature-desc">${esc(p.desc)}</span><span class="preview-action">${icon(id==="p-mon"?"play":"doc")}${actions[id]}</span>
     </button>`).join('');
-  $('#others').innerHTML=projectOrder.slice(2).map(id=>{
+  $('#others').innerHTML=projectOrder.slice(3).map(id=>{
     const p=projById[id];
     return `<button class="project-row" data-project="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.icon]}</svg><span>${esc(p.title)}</span><span class="org">${esc(p.org)}</span>${plus}</button>`;
   }).join('');
@@ -58,11 +61,12 @@ function renderProjects(){
 }
 function filterProjects(v){
   $$('[data-org]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.org===v)));
-  $('#features').hidden=!(v==='All'||v==='Indofood CBP');
-  $$('.project-row').forEach(row=>row.hidden=v!=='All'&&projById[row.dataset.project].org!==v);
-  $('#earlier').hidden=v!=='Earlier';
-  $('#others').hidden=v==='Earlier';
-  $('#privacy').hidden=v==='Earlier'||v==='Taze Lab';
+  const sets={Industrial:['p-mon'],AI:['p-rag'],Ops:['p-asset','p-kanban','p-gravure','p-hris'],Web:['p-shop','p-keteng','p-hris']};
+  $$('.feature,.project-row').forEach(b=>b.hidden=v!=='All'&&!sets[v]?.includes(b.dataset.project));
+  $('#features').hidden=!$('.feature:not([hidden])');
+  $('#others').hidden=!$('.project-row:not([hidden])');
+  $('#archive').hidden=v!=='All';
+  $('#privacy').hidden=$('#features').hidden;
 }
 const show = id => {
   const d=$(id);
@@ -80,9 +84,45 @@ const labels={
   'p-keteng':['Store locator','Mobile web','Analytics']
 };
 const scenarios = {
-  'p-mon':['What happens when a line stops?', 'I connected machine readings to a .NET service and a Next.js dashboard. Supervisors see the current state, speed history and process alerts in one place. A stop triggers a notification so the team can investigate during the shift.'],
+  'p-mon':['How can a supervisor investigate a stop?', 'I connected production lines to a monitoring database. A .NET API feeds a Next.js dashboard so supervisors can see when a line stopped and check its speed history during the same shift.'],
+  'p-asset':['What needs attention on this machine?', 'I built a mobile web app that connects a QR label to a spare-part record. Engineers can check service life and follow each inspection finding from the initial report through resolution.'],
   'p-rag':['Can an operator check the source?', 'I built a search and training platform that retrieves relevant passages before generating an answer. Operators can open the original procedure to verify it. The same platform hosts training modules and online assessments.']
 };
+const paths={
+  'p-mon':[
+    ['Machines','Machines expose measurements such as line speed. The dashboard needs the measured speed as well as the target to show what actually happened.'],
+    ['Data collection','A collection layer gathers readings from production equipment and feeds the monitoring system.'],
+    ['SQL Server','Timestamped readings preserve the speed trend before a stop. A single current value would lose that context.'],
+    ['.NET API','The service reads plant data for the dashboard. It separates the web application from the equipment interface.'],
+    ['Next.js','The dashboard places the current state beside speed history and alerts. Try stopping the simulated line to see how they change together.']],
+  'p-rag':[
+    ['Question','An operator asks about a procedure in plain language. The sample questions use fictional training documents.'],
+    ['Retrieval','The system finds passages in the operating documents that are relevant to the question.'],
+    ['Answer','The platform generates an answer using the retrieved text. The public demo uses prepared examples.'],
+    ['Source check','An operator can open the supporting passage and check the original wording before acting.']],
+  'p-asset':[
+    ['QR label','A scan opens the record for the specific part so the engineer can identify the correct component.'],
+    ['Part life','The example displays hours used against planned service life. An inspection may still be necessary before that limit.'],
+    ['Finding','The engineer records the issue against the part, keeping the observation together with its status.'],
+    ['Resolution','The team can review which findings are still open and which have been resolved.']]
+};
+function pathway(id){
+  const steps=paths[id];
+  return `<section class="pathway"><h3>${id==='p-mon'?'System architecture':'How it works'}</h3><div class="steps">${steps.map(([s],i)=>`<button data-step="${i}" aria-pressed="${!i}">${esc(s)}</button>`).join('')}</div><p id="stepNote" aria-live="polite">${esc(steps[0][1])}</p></section>`;
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-step]');if(!button)return;
+  $$('.steps button').forEach(n=>n.setAttribute('aria-pressed',String(n===button)));
+  $('#stepNote').textContent=paths[routeKey()||'p-mon'][+button.dataset.step][1];
+});
+function assetDemo(){
+  const d=$('#demo');
+  d.innerHTML=`<span class="mono">Inspection · Sample record</span><h3>Conveyor 4 · Roller bearing</h3><div id="meter"><span></span></div><p>740 of 1,000 planned hours used</p><section class="finding" aria-live="polite"></section><div class="examples"><button id="inspect" class="mini"></button><button class="mini" id="again">Reset</button></div>`;
+  let step=0;
+  const steps=[['Inspection due','An inspector notices a vibration at the roller bearing.','Log finding'],['Open finding','The vibration is logged against this part. A technician can now review it.','Start review'],['In review','The technician has checked the bearing and recorded the follow-up.','Mark resolved'],['Resolved','The finding is closed. The hours tracked on the part remain unchanged.','Start again']];
+  function draw(){const [title,s,btn]=steps[step];$('.finding',d).innerHTML='<strong>'+title+'</strong><p>'+s+'</p>';$('#inspect').textContent=btn}
+  $('#inspect').onclick=()=>{step=(step+1)%steps.length;draw()};$('#again').onclick=()=>{step=0;draw()};draw();
+}
 let cleanupDemo=()=>{};
 const caseDialog=$('#case');
 const route=key=>'#sys-'+key;
@@ -90,7 +130,7 @@ const routeKey=()=>projectOrder.find(k=>route(k)===location.hash);
 function openProject(id,historyMode='push'){
   if(!projectOrder.includes(id))return;
   cleanupDemo();cleanupDemo=()=>{};
-  const p=projById[id], role=ROLES.find(r=>r.projects.includes(id));
+  const p=projById[id];
   const demo=!!scenarios[id], shot=SHOTS[id];
   const [problem,solution]=scenarios[id]||detail[id];
   const next=projectOrder[(projectOrder.indexOf(id)+1)%projectOrder.length];
@@ -102,7 +142,7 @@ function openProject(id,historyMode='push'){
     }catch{}
   }
   caseDialog.classList.toggle('wide',demo||!!shot);
-  $('#case-type').textContent=p.org+'  /  '+p.dates;
+  $('#case-type').textContent=p.org;
   $('#case-body').innerHTML=`
     <h2 id="case-title">${esc(featured[id]?.title||p.title)}<span>.</span></h2>
     <div class="case-layout">
@@ -110,13 +150,13 @@ function openProject(id,historyMode='push'){
         ${demo?'<h3>'+esc(problem)+'</h3>':'<p class="case-brief">'+esc(problem)+'</p><h3>What I built</h3>'}
         <p>${esc(solution)}</p>
         <div class="topics">${labels[id].map(label=>'<span>'+esc(label)+'</span>').join('')}</div>
-        <div class="byline"><small>My role</small><button class="item-link" data-jump="#role-${role.id}">${esc(role.short)}</button></div>
       </div>
       ${demo?'<div id="demo"></div>':shot?'<figure class="case-shot">'+shot+'<figcaption class="mono">Recreated screen · sample data</figcaption></figure>':''}
     </div>
-    <div class="case-end"><span>${p.internal?'Internal project':'Client project'}</span><button class="next-case" data-project="${next}">Next project</button></div>`;
+    ${demo?pathway(id):''}<div class="case-end"><span>${p.internal?'Internal project':'Client project'}</span><button class="next-case" data-project="${next}">Next project</button></div>`;
   if(id==='p-mon')monitorDemo();
   if(id==='p-rag')knowledgeDemo();
+  if(id==='p-asset')assetDemo();
   show('#case');
   caseDialog.querySelector('.close').focus({preventScroll:true});
 }
@@ -196,33 +236,30 @@ function knowledgeDemo(){
 }
 function renderExperience(){
   $('#roles').innerHTML=ROLES.map(r=>`
-    <details id="role-${r.id}" class="role">
+    ${r.id==='binus'?'<h3 class="education">Education</h3>':''}<details id="role-${r.id}" class="role" ${r.id==='mis'?'open':''}>
       <summary><span class="date">${esc(r.when)}</span>
-        <span class="job"><b>${esc(r.title)}</b><small>${esc(r.org)}</small></span>
+        <span class="job">${r.id==='mis'?'<span class="promoted mono">Promoted to head office</span>':''}<b>${esc(r.title)}</b><small>${esc(r.org)}</small></span>
         ${plus}</summary>
       <div class="role-details"><p>${esc(r.desc)}</p><ul>${r.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       ${r.out?`<p>${esc(r.out)}</p>`:''}
-      ${r.skills.length?`<div class="chips">${r.skills.map(s=>`<button class="chip" data-skill="${s}">${esc(SKILL[s])}</button>`).join('')}</div>`:''}
-      ${r.projects.length?`<div class="related">${r.projects.map(id=>id==='earlier'?'<button data-jump="#earlier" class="item-link">View earlier work</button>':`<button data-project="${id}" class="item-link">${esc(projById[id].title)}</button>`).join('')}</div>`:''}</div>
+      ${r.projects.length?`<div class="related">${r.projects.slice(0,3).map(id=>id==='earlier'?'<button data-jump="#earlier" class="item-link">View earlier work</button>':`<button data-project="${id}" class="item-link">${esc(projById[id].title)}</button>`).join('')}</div>`:''}</div>
     </details>`).join('');
 }
-function renderSkills(){
-  $('#groups').innerHTML=GROUPS.map(g=>`<div class="skill-row"><h3>${esc(g.label)}</h3><div class="chips">${g.ids.map(id=>`<button type="button" class="chip" data-skill="${id}">${esc(SKILL[id])}</button>`).join('')}</div></div>`).join('');
-  setSkill('rag');
-}
-function setSkill(id){
-  $$('#groups [data-skill]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skill===id)));
-  const roles=ROLES.filter(r=>r.skills.includes(id));
-  $('#used').innerHTML=`<span class="mono">Where I used it</span>
-    <h3>${esc(SKILL_FULL[id]||SKILL[id])}</h3>
-    ${roles.map(r=>`<button class="used-link" data-jump="#role-${r.id}"><b>${esc(r.short)}</b><small>${esc(r.org.split(' · ')[0])}</small></button>`).join('')}
-    ${id==='rag'?'<button class="item-link" data-project="p-rag">Explore the AI knowledge platform</button>':''}`;
-}
+$('#copyEmail').onclick=async function(){
+  const email=$('#contact a[href^="mailto"]').href.slice(7);
+  try{await navigator.clipboard.writeText(email);this.textContent='Email copied';setTimeout(()=>this.textContent='Copy email address',2500)}
+  catch{this.textContent=email;const range=document.createRange();range.selectNodeContents(this);window.getSelection().removeAllRanges();window.getSelection().addRange(range)}
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!$('dialog[open]')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){
+    e.preventDefault();$('.searchBtn').click()
+  }
+});
 function jump(href){
   if(href.startsWith('#sys-'))return openProject(href.slice(5));
   if(href==='#top')href='#home';
   if(href==='#work')filterProjects('All');
-  if(href==='#earlier'){filterProjects('Earlier');href='#work'}
+  if(href==='#earlier'){filterProjects('All');$('#archive').open=true;href='#archive'}
   if(href==='#ask'){$('.how').open=true;return show('#ask')}
   const dest=$(href);
   if(!dest)return;
@@ -233,7 +270,7 @@ function jump(href){
   if(target===dest)target.setAttribute('tabindex','-1');
   target.focus({preventScroll:true});
 }
-const examples=['What does Jasson do at Indofood?', 'What is his tech stack?', 'How does the AI platform work?', 'What’s his latest project?', 'How can I contact him?'];
+const examples=['How does machine monitoring work?', 'What does Jasson do at Indofood?', 'What is his tech stack?', 'How does the AI platform work?', 'What’s his latest project?', 'How can I contact him?'];
 $('#suggestions').innerHTML=examples.map(s=>`<button class="mini">${esc(s)}</button>`).join('');
 function ask(q){
   if(!q.trim())return $('#askInput').focus();
@@ -251,7 +288,7 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  const {skill,org,jump:dest,project}=b.dataset;
+  const {org,jump:dest,project}=b.dataset;
   if(b.hasAttribute('data-ask')){show('#ask');$('#askInput').focus({preventScroll:true});return}
   if(org){filterProjects(org);return}
   if(project){openProject(project);return}
@@ -260,13 +297,8 @@ document.addEventListener('click',e=>{
     else if(dest!=='#ask')b.closest('dialog')?.close();
     jump(dest);return;
   }
-  if(skill){
-    setSkill(skill);
-    if(!b.closest('#groups')){jump('#skills');if(innerWidth<821)$('#used').scrollIntoView({block:'center'});}
-    else if(innerWidth<821)$('#used').scrollIntoView({block:'nearest'});
-  }
 });
-renderProjects();renderExperience();renderSkills();
+renderProjects();renderExperience();
 if(routeKey()){document.getElementById('work').scrollIntoView({behavior:'instant'});openProject(routeKey(),'restore')}
 else if(/^#role-[a-z]+$/.test(location.hash))jump(location.hash);
 locate();
