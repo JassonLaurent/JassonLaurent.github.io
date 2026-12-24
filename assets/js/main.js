@@ -238,7 +238,7 @@ function renderExperience(){
   $('#roles').innerHTML=ROLES.map(r=>`
     ${r.id==='binus'?'<h3 class="education">Education</h3>':''}<details id="role-${r.id}" class="role" ${r.id==='mis'?'open':''}>
       <summary><span class="date">${esc(r.when)}</span>
-        <span class="job">${r.id==='mis'?'<span class="promoted mono">Promoted to head office</span>':''}<b>${esc(r.title)}</b><small>${esc(r.org)}</small></span>
+        <span class="job"><b>${esc(r.title)}</b><small>${esc(r.org)}</small></span>
         ${plus}</summary>
       <div class="role-details"><p>${esc(r.desc)}</p><ul>${r.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
       ${r.out?`<p>${esc(r.out)}</p>`:''}

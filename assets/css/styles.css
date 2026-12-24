@@ -674,7 +674,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #archive summary{display:flex;align-items:center;justify-content:space-between;padding-block:1.6rem;font-size:1.18rem;cursor:pointer;color:#cdcdce;border-bottom:1px solid var(--line)}
 #archive[open] .plus{transform:rotate(45deg)}
 #archive{scroll-margin-top:6rem}
-.promoted{display:block;color:#ff9158;margin-bottom:.5rem;letter-spacing:.06em}
 .role[open]{background:linear-gradient(104deg,#fc772007,transparent 45%)}
 .role-details .related{display:flex;align-items:center;flex-direction:row;gap:.9rem;flex-wrap:wrap}
 .role-details .related button{font-size:.97rem}
